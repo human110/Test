@@ -1,1 +1,29 @@
-# Test
+# Animal Feeding Routine
+
+A responsive weekly feeding planner with separate morning and afternoon plans, with weekdays displayed Saturday through Friday, plus English, Arabic, Bangla, and Hindi interfaces. English is the default; each device remembers its own language. Feeding plans are shared live through Firebase Realtime Database, and only the configured admin can change them.
+
+## Firebase setup
+
+1. Create a Firebase project, add a Web app, and create a Realtime Database.
+2. Enable **Authentication → Email/Password** and create the admin user in **Authentication → Users**.
+3. In `app.js`, fill in `apiKey`, `authDomain`, `databaseURL`, `projectId`, and `appId` from the Firebase Web app settings. Set `adminEmail` to the exact email address of the admin account.
+4. In Firebase Realtime Database **Rules**, publish the contents of `database.rules.json` after replacing `admin@example.com` with the same admin email. The rules allow public reads so devices can view the plan, but only that authenticated email can write.
+5. Deploy the site over HTTPS on a platform that supports the included `api/translate.js` serverless function (for example, Vercel). GitHub Pages alone cannot run this translation endpoint. Keep the site and `/api/translate` endpoint on the same origin. All devices opening the site will receive database changes in real time. Use the language selector to change the language on each device. Admin sign-in can be kept on the current device using Firebase Auth persistence; the app never stores the password.
+
+The first admin edit creates the shared `feedingSchedule` data from an empty weekly plan. Existing weekly schedule data is shown in both the morning and afternoon plans when the app is upgraded; subsequent edits are saved independently for each feeding time. The app saves the latest shared plan on each device for offline viewing. Open the app online at least once on each device to cache the plan; offline changes cannot be synchronized. Do not put service-account keys or other private credentials in the client; Firebase web-app configuration is public, and database rules enforce write access.
+
+The app supports light and dark themes. It follows the device theme until the user chooses a mode, then remembers that choice on the device.
+
+When the admin adds, edits, or deletes an animal routine, the schedule and a notification event are saved together in Realtime Database. Open web sessions receive the change in real time; the bell shows recent events and unread counts on that device. The app keeps the latest 50 events. These are in-app notifications and do not send push notifications when the site is closed.
+
+## Install on a phone
+
+Deploy the app over HTTPS to enable its PWA install button and offline app shell. Tap **Install app** and choose Android or iPhone. Android opens the browser's install prompt when available; otherwise, use the browser menu to install the app or add it to the home screen. On iPhone or iPad, follow the **Share → Add to Home Screen** instructions; iOS does not allow websites to trigger installation directly. The supplied 1254 × 1254 Kuwait Zoo artwork appears in the responsive home banner, brand mark, and photo-based app icons from 180 to 2048 pixels; Android also has a dedicated maskable icon to fill launcher shapes cleanly.
+
+## Local preview
+
+Open `index.html` in a browser to preview the empty weekly plan and language selector. Firebase modules are loaded from Google's CDN after Firebase configuration is added. For Firebase authentication and database access, serve the page from an HTTPS host or a local web server.
+
+Known animal and food names are translated locally for English, Arabic, Bangla, and Hindi. When an admin saves a new or changed name, missing translations are generated through the free MyMemory service and saved both with the item and in Firebase's shared `nameTranslations` cache. The cache is keyed by name and category, so deleting an item does not delete its translations; adding that name again reuses them. Changing the display language also uses saved translations first and calls the live endpoint only for names without a saved translation. If an admin is signed in, those fallback translations are added to the shared cache too. If the service is unavailable or rate-limited, saving is stopped so an incomplete set of translations is not stored; the admin can retry later. Only animal and food names are sent for translation.
+
+Consult the responsible veterinarian before changing animal-specific portions.
