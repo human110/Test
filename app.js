@@ -17,7 +17,7 @@ const languages = {
     animalNameLabel: "Animal name", animalPlaceholder: "e.g. Lemur", dailyLimitLabel: "Daily food limit (grams)",
     limitPlaceholder: "e.g. 700", limitHint: "The total daily limit set for this animal.", addItem: "Add item",
     cancel: "Cancel", save: "Save", close: "Close", adminLogin: "Admin login",
-    loginHint: "Sign in with the admin account configured for this app.", email: "Email", password: "Password",
+    loginHint: "Sign in with the main admin or your project sub-admin account.", email: "Email", password: "Password",
     rememberLogin: "Keep me signed in on this device",
     showPassword: "Show password", hidePassword: "Hide password",
     signIn: "Sign in", signOut: "Sign out", edit: "Edit", delete: "Delete", noRoutine: "No routine has been added for this day yet.",
@@ -59,7 +59,7 @@ const languages = {
     animalNameLabel: "প্রাণীর নাম", animalPlaceholder: "যেমন: Lemur", dailyLimitLabel: "দৈনিক খাবারের সীমা (গ্রাম)",
     limitPlaceholder: "যেমন: 700", limitHint: "এটি প্রাণীটির জন্য নির্ধারিত দৈনিক মোট সীমা।", addItem: "আইটেম যোগ করুন",
     cancel: "বাতিল", save: "সেভ করুন", close: "বন্ধ করুন", adminLogin: "অ্যাডমিন লগইন",
-    loginHint: "এই অ্যাপের জন্য নির্ধারিত অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।", email: "ইমেইল", password: "পাসওয়ার্ড",
+    loginHint: "মূল অ্যাডমিন বা আপনার প্রজেক্টের সাব-অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।", email: "ইমেইল", password: "পাসওয়ার্ড",
     rememberLogin: "এই ডিভাইসে লগইন রাখা",
     showPassword: "পাসওয়ার্ড দেখান", hidePassword: "পাসওয়ার্ড লুকান",
     signIn: "লগইন", signOut: "লগআউট", edit: "সম্পাদনা", delete: "মুছুন", noRoutine: "এই দিনের জন্য এখনো কোনো রুটিন নেই।",
@@ -112,7 +112,7 @@ const languages = {
     animalNameLabel: "اسم الحيوان", animalPlaceholder: "مثال: ليمور", dailyLimitLabel: "الحد اليومي للطعام (غرام)",
     limitPlaceholder: "مثال: 700", limitHint: "إجمالي الحد اليومي المحدد لهذا الحيوان.", addItem: "إضافة صنف",
     cancel: "إلغاء", save: "حفظ", close: "إغلاق", adminLogin: "دخول المسؤول",
-    loginHint: "سجّل الدخول بحساب المسؤول المُعدّ لهذا التطبيق.", email: "البريد الإلكتروني", password: "كلمة المرور",
+    loginHint: "سجّل الدخول بحساب المسؤول الرئيسي أو حساب المسؤول الفرعي لمشروعك.", email: "البريد الإلكتروني", password: "كلمة المرور",
     rememberLogin: "إبقائي مسجّل الدخول على هذا الجهاز",
     showPassword: "إظهار كلمة المرور", hidePassword: "إخفاء كلمة المرور",
     signIn: "تسجيل الدخول", signOut: "تسجيل الخروج", edit: "تعديل", delete: "حذف", noRoutine: "لم تتم إضافة خطة لهذا اليوم بعد.",
@@ -161,7 +161,7 @@ const languages = {
     animalNameLabel: "पशु का नाम", animalPlaceholder: "उदा. लेमूर", dailyLimitLabel: "दैनिक भोजन सीमा (ग्राम)",
     limitPlaceholder: "उदा. 700", limitHint: "इस पशु के लिए निर्धारित कुल दैनिक सीमा।", addItem: "सामग्री जोड़ें",
     cancel: "रद्द करें", save: "सहेजें", close: "बंद करें", adminLogin: "एडमिन लॉगिन",
-    loginHint: "इस ऐप के लिए कॉन्फ़िगर किए गए एडमिन खाते से साइन इन करें।", email: "ईमेल", password: "पासवर्ड",
+    loginHint: "मुख्य एडमिन या अपने प्रोजेक्ट के सब-एडमिन खाते से साइन इन करें।", email: "ईमेल", password: "पासवर्ड",
     rememberLogin: "इस डिवाइस पर मुझे साइन इन रखें",
     showPassword: "पासवर्ड दिखाएँ", hidePassword: "पासवर्ड छिपाएँ",
     signIn: "साइन इन", signOut: "साइन आउट", edit: "बदलें", delete: "हटाएँ", noRoutine: "इस दिन के लिए अभी कोई दिनचर्या नहीं है।",
@@ -223,6 +223,36 @@ const localizedTerms = Object.fromEntries(Object.entries(languages).map(([code, 
     new Map(Object.entries(messages[group]).map(([source, translated]) => [normalizeTerm(source), translated]))
   ]))
 ]));
+const projectLabels = {
+  en: {
+    selectProject: "Select project", mainProject: "Main project", subAdmin: "Sub-admin",
+    createHeading: "Create project and sub-admin",
+    projectHint: "Project data is public to view; only assigned admins can edit it.",
+    projectName: "Project name", subAdminEmail: "Sub-admin email", subAdminPassword: "Sub-admin password",
+    cancel: "Cancel", create: "Create project"
+  },
+  bn: {
+    selectProject: "প্রজেক্ট নির্বাচন", mainProject: "মূল প্রজেক্ট", subAdmin: "সাব-অ্যাডমিন",
+    createHeading: "প্রজেক্ট ও সাব-অ্যাডমিন তৈরি করুন",
+    projectHint: "প্রজেক্টের তথ্য সবাই দেখতে পারবে; শুধু নির্ধারিত অ্যাডমিন সম্পাদনা করতে পারবেন।",
+    projectName: "প্রজেক্টের নাম", subAdminEmail: "সাব-অ্যাডমিনের ইমেইল", subAdminPassword: "সাব-অ্যাডমিনের পাসওয়ার্ড",
+    cancel: "বাতিল", create: "প্রজেক্ট তৈরি করুন"
+  },
+  ar: {
+    selectProject: "اختر المشروع", mainProject: "المشروع الرئيسي", subAdmin: "مسؤول فرعي",
+    createHeading: "إنشاء مشروع ومسؤول فرعي",
+    projectHint: "بيانات المشروع متاحة للعرض العام؛ ويمكن للمسؤولين المعيّنين فقط تعديلها.",
+    projectName: "اسم المشروع", subAdminEmail: "بريد المسؤول الفرعي", subAdminPassword: "كلمة مرور المسؤول الفرعي",
+    cancel: "إلغاء", create: "إنشاء المشروع"
+  },
+  hi: {
+    selectProject: "प्रोजेक्ट चुनें", mainProject: "मुख्य प्रोजेक्ट", subAdmin: "सब-एडमिन",
+    createHeading: "प्रोजेक्ट और सब-एडमिन बनाएँ",
+    projectHint: "प्रोजेक्ट डेटा सार्वजनिक रूप से देखा जा सकता है; केवल नियुक्त एडमिन इसे संपादित कर सकते हैं।",
+    projectName: "प्रोजेक्ट का नाम", subAdminEmail: "सब-एडमिन ईमेल", subAdminPassword: "सब-एडमिन पासवर्ड",
+    cancel: "रद्द करें", create: "प्रोजेक्ट बनाएँ"
+  }
+};
 const translatedNames = new Map();
 const nameTranslationCache = new Map();
 const translationAttempts = new Set();
@@ -256,10 +286,23 @@ const isValidSchedules = value => isValidSchedule(value) ||
 const normalizeSchedules = value => isValidSchedule(value)
   ? { morning: value, afternoon: clone(value) }
   : { morning: value.morning, afternoon: value.afternoon };
-const scheduleCacheKey = "animal-feeding-shared-schedule-v1";
-function loadCachedSchedules() {
+const DEFAULT_PROJECT_ID = "main";
+const notificationReadKey = projectId => projectId === DEFAULT_PROJECT_ID
+  ? "animal-feeding-notifications-read-at"
+  : `animal-feeding-notifications-read-at:${projectId}`;
+let selectedProjectId = DEFAULT_PROJECT_ID;
+try {
+  const savedProjectId = localStorage.getItem("animal-feeding-project-id");
+  if (savedProjectId && /^[A-Za-z0-9_-]{1,80}$/.test(savedProjectId)) selectedProjectId = savedProjectId;
+} catch (error) {
+  console.error("Could not read the selected project:", error);
+}
+const scheduleCacheKey = projectId => projectId === DEFAULT_PROJECT_ID
+  ? "animal-feeding-shared-schedule-v1"
+  : `animal-feeding-shared-schedule-v1:${projectId}`;
+function loadCachedSchedules(projectId) {
   try {
-    const stored = localStorage.getItem(scheduleCacheKey);
+    const stored = localStorage.getItem(scheduleCacheKey(projectId));
     if (!stored) return null;
     const value = JSON.parse(stored);
     return isValidSchedules(value) ? normalizeSchedules(value) : null;
@@ -268,9 +311,9 @@ function loadCachedSchedules() {
     return null;
   }
 }
-function cacheSchedules(value) {
+function cacheSchedules(value, projectId = selectedProjectId) {
   try {
-    localStorage.setItem(scheduleCacheKey, JSON.stringify(value));
+    localStorage.setItem(scheduleCacheKey(projectId), JSON.stringify(value));
     return true;
   } catch (error) {
     console.error("Could not save the feeding plan for offline use:", error);
@@ -288,7 +331,7 @@ try {
   console.error("Could not read the saved language preference:", error);
 }
 if (!languages[language]) language = "en";
-const cachedSchedules = loadCachedSchedules();
+const cachedSchedules = loadCachedSchedules(selectedProjectId);
 let schedules = cachedSchedules || makeSchedules();
 let hasCachedSchedule = Boolean(cachedSchedules);
 let selectedMeal = "morning";
@@ -298,6 +341,8 @@ let selectedDay = (new Date().getDay() + 6) % 7;
 let editingAnimalId = null;
 let toastTimeout;
 let isAdmin = false;
+let isRootAdmin = false;
+let currentUser = null;
 let isSaving = false;
 let hasSharedSchedule = false;
 let isCopyingWeekdayRoutines = false;
@@ -321,6 +366,16 @@ let signOut = null;
 let setAuthPersistence = null;
 let localAuthPersistence = null;
 let sessionAuthPersistence = null;
+let temporaryAuthPersistence = null;
+let createUser = null;
+let deleteUser = null;
+let secondaryAuth = null;
+let databaseSdk = null;
+let databaseInstance = null;
+let projectsRef = null;
+let projectListeners = [];
+let projectsLoaded = false;
+let projectRecords = [{ id: DEFAULT_PROJECT_ID, name: "Main project" }];
 
 const $ = id => document.getElementById(id);
 const weekStrip = $("weekStrip");
@@ -337,6 +392,8 @@ const notificationButton = $("notificationButton");
 const notificationPanel = $("notificationPanel");
 const notificationList = $("notificationList");
 const themeToggle = $("themeToggle");
+const projectSelect = $("projectSelect");
+const createProjectDialog = $("createProjectDialog");
 const installAppButton = $("installAppButton");
 const installInstructionsDialog = $("installInstructionsDialog");
 const installInstructionsText = $("installInstructionsText");
@@ -394,7 +451,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   });
 }
 try {
-  lastNotificationsReadAt = Number(localStorage.getItem("animal-feeding-notifications-read-at")) || 0;
+  lastNotificationsReadAt = Number(localStorage.getItem(notificationReadKey(selectedProjectId))) || 0;
 } catch (error) {
   console.error("Could not read the notification read state:", error);
 }
@@ -444,7 +501,7 @@ function renderNotifications() {
 function markNotificationsRead() {
   lastNotificationsReadAt = Math.max(lastNotificationsReadAt, ...notificationEvents.map(event => event.createdAt), 0);
   try {
-    localStorage.setItem("animal-feeding-notifications-read-at", String(lastNotificationsReadAt));
+    localStorage.setItem(notificationReadKey(selectedProjectId), String(lastNotificationsReadAt));
   } catch (error) {
     console.error("Could not save the notification read state:", error);
   }
@@ -510,14 +567,95 @@ function setSyncMessage(key, isError = false) {
 function updatePermissions() {
   $("addAnimalButton").hidden = !isAdmin;
   $("addAnimalMobile").hidden = !isAdmin;
-  $("authButton").textContent = isAdmin ? t("signOut") : t("adminLogin");
+  $("authButton").textContent = currentUser ? t("signOut") : t("adminLogin");
   $("authButton").disabled = !databaseReady;
+  $("createProjectButton").hidden = !isRootAdmin;
   render();
 }
+
+function projectPath(path = "") {
+  const prefix = selectedProjectId === DEFAULT_PROJECT_ID ? "" : `projects/${selectedProjectId}/`;
+  return `${prefix}${path}`;
+}
+
+function renderProjectOptions() {
+  const options = [{ id: DEFAULT_PROJECT_ID, name: projectLabels[language].mainProject }, ...projectRecords
+    .filter(project => project.id !== DEFAULT_PROJECT_ID)];
+  if (!projectsLoaded && selectedProjectId !== DEFAULT_PROJECT_ID) {
+    options.push({ id: selectedProjectId, name: "Saved project" });
+  }
+  projectSelect.replaceChildren(...options.map(project => {
+    const option = document.createElement("option");
+    option.value = project.id;
+    option.textContent = project.name;
+    return option;
+  }));
+  if (!projectsLoaded) {
+    projectSelect.value = selectedProjectId;
+    return;
+  }
+  if (!options.some(project => project.id === selectedProjectId)) {
+    selectProject(DEFAULT_PROJECT_ID);
+    return;
+  }
+  projectSelect.value = selectedProjectId;
+}
+
+function selectProject(projectId) {
+  if (projectId === selectedProjectId || !projectRecords.some(project => project.id === projectId)) return;
+  selectedProjectId = projectId;
+  try {
+    localStorage.setItem("animal-feeding-project-id", projectId);
+  } catch (error) {
+    console.error("Could not save the selected project:", error);
+  }
+  const localSchedules = loadCachedSchedules(projectId);
+  schedules = localSchedules || makeSchedules();
+  schedule = schedules[selectedMeal];
+  hasCachedSchedule = Boolean(localSchedules);
+  hasSharedSchedule = false;
+  lastSyncedSchedule = clone(schedules);
+  notificationEvents = [];
+  knownNotificationIds = new Set();
+  hasLoadedNotifications = false;
+  lastNotificationTimestamp = 0;
+  try {
+    lastNotificationsReadAt = Number(localStorage.getItem(notificationReadKey(projectId))) || 0;
+  } catch (error) {
+    lastNotificationsReadAt = 0;
+    console.error("Could not read the notification read state:", error);
+  }
+  setSyncMessage("syncLoading");
+  render();
+  renderProjectOptions();
+  bindProjectData();
+}
+
+projectSelect.addEventListener("change", event => {
+  if (isSaving || isCopyingWeekdayRoutines) {
+    projectSelect.value = selectedProjectId;
+    return;
+  }
+  selectProject(event.target.value);
+});
+$("createProjectButton").addEventListener("click", () => {
+  if (isRootAdmin) createProjectDialog.showModal();
+});
 
 function setLanguage(nextLanguage) {
   if (!languages[nextLanguage]) return;
   language = nextLanguage;
+  const projectCopy = projectLabels[language];
+  projectSelect.setAttribute("aria-label", projectCopy.selectProject);
+  $("createProjectButton").textContent = `+ ${projectCopy.subAdmin}`;
+  $("createProjectTitle").textContent = projectCopy.createHeading;
+  $("createProjectDescription").textContent = projectCopy.projectHint;
+  $("newProjectNameLabel").textContent = projectCopy.projectName;
+  $("newSubadminEmailLabel").textContent = projectCopy.subAdminEmail;
+  $("newSubadminPasswordLabel").textContent = projectCopy.subAdminPassword;
+  $("cancelCreateProjectButton").textContent = projectCopy.cancel;
+  $("saveCreateProjectButton").textContent = projectCopy.create;
+  renderProjectOptions();
   try {
     localStorage.setItem("animal-feeding-language", language);
   } catch (error) {
@@ -797,6 +935,8 @@ function openEditor(animal = null) {
 
 async function saveSchedule(message, change) {
   if (!isAdmin || !scheduleRef || !databaseRootRef || !scheduleEventsRef || !cloudUpdate || !cloudPush) return;
+  const projectId = selectedProjectId;
+  const basePath = projectPath();
   try {
     schedules[selectedMeal] = schedule;
     const eventRef = cloudPush(scheduleEventsRef);
@@ -807,15 +947,18 @@ async function saveSchedule(message, change) {
       meal: change.meal,
       createdAt: Date.now()
     };
-    const updates = { feedingSchedule: schedules, [`scheduleEvents/${eventRef.key}`]: event };
+    const updates = {
+      [`${basePath}feedingSchedule`]: schedules,
+      [`${basePath}scheduleEvents/${eventRef.key}`]: event
+    };
     const nextEvents = [...notificationEvents, { id: eventRef.key, ...event }]
       .sort((left, right) => left.createdAt - right.createdAt);
     nextEvents.slice(0, -50).forEach(oldEvent => {
-      updates[`scheduleEvents/${oldEvent.id}`] = null;
+      updates[`${basePath}scheduleEvents/${oldEvent.id}`] = null;
     });
     await cloudUpdate(databaseRootRef, updates);
     lastSyncedSchedule = clone(schedules);
-    hasCachedSchedule = cacheSchedules(schedules) || hasCachedSchedule;
+    hasCachedSchedule = cacheSchedules(schedules, projectId) || hasCachedSchedule;
     render();
     showToast(message);
   } catch (error) {
@@ -832,6 +975,9 @@ async function copyMissingWeekdayRoutines() {
       !databaseRootRef || !scheduleEventsRef || !cloudUpdate || !cloudPush) return;
 
   isCopyingWeekdayRoutines = true;
+  projectSelect.disabled = true;
+  const projectId = selectedProjectId;
+  const basePath = projectPath();
   try {
     const updatedSchedules = clone(schedules);
     const copiedByDayMeal = new Map();
@@ -879,7 +1025,7 @@ async function copyMissingWeekdayRoutines() {
       return;
     }
 
-    const updates = { feedingSchedule: updatedSchedules };
+    const updates = { [`${basePath}feedingSchedule`]: updatedSchedules };
     const newEvents = [];
     for (const [key, count] of copiedByDayMeal) {
       const [meal, day] = key.split("|");
@@ -891,20 +1037,20 @@ async function copyMissingWeekdayRoutines() {
         meal,
         createdAt: Date.now()
       };
-      updates[`scheduleEvents/${eventRef.key}`] = event;
+      updates[`${basePath}scheduleEvents/${eventRef.key}`] = event;
       newEvents.push({ id: eventRef.key, ...event });
     }
     const nextEvents = [...notificationEvents, ...newEvents]
       .sort((left, right) => left.createdAt - right.createdAt);
     nextEvents.slice(0, -50).forEach(oldEvent => {
-      updates[`scheduleEvents/${oldEvent.id}`] = null;
+      updates[`${basePath}scheduleEvents/${oldEvent.id}`] = null;
     });
 
     schedules = updatedSchedules;
     schedule = schedules[selectedMeal];
     await cloudUpdate(databaseRootRef, updates);
     lastSyncedSchedule = clone(schedules);
-    hasCachedSchedule = cacheSchedules(schedules) || hasCachedSchedule;
+    hasCachedSchedule = cacheSchedules(schedules, projectId) || hasCachedSchedule;
     render();
     showToast(missingSources.size
       ? t("weekdayRoutinesMissingSource")
@@ -917,6 +1063,7 @@ async function copyMissingWeekdayRoutines() {
     showToast(t("saveError"));
   } finally {
     isCopyingWeekdayRoutines = false;
+    projectSelect.disabled = false;
   }
 }
 
@@ -1063,6 +1210,7 @@ animalForm.addEventListener("submit", async event => {
     return;
   }
   isSaving = true;
+  projectSelect.disabled = true;
   $("saveButton").disabled = true;
   try {
     const translations = await translateNamesForStorage([
@@ -1090,12 +1238,13 @@ animalForm.addEventListener("submit", async event => {
     showToast(t("translationError"));
   } finally {
     isSaving = false;
+    projectSelect.disabled = false;
     $("saveButton").disabled = false;
   }
 });
 
 $("authButton").addEventListener("click", async () => {
-  if (isAdmin) {
+  if (currentUser) {
     try {
       await signOut(auth);
     } catch (error) {
@@ -1107,6 +1256,63 @@ $("authButton").addEventListener("click", async () => {
   if (databaseReady) {
     $("adminEmail").value = firebaseConfig.adminEmail;
     loginDialog.showModal();
+  }
+});
+$("closeCreateProjectButton").addEventListener("click", () => createProjectDialog.close());
+$("cancelCreateProjectButton").addEventListener("click", () => createProjectDialog.close());
+$("createProjectForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!isRootAdmin || !databaseReady || !secondaryAuth || !createUser || !cloudUpdate || !cloudPush) return;
+  const projectName = $("newProjectName").value.trim();
+  const email = $("newSubadminEmail").value.trim();
+  const password = $("newSubadminPassword").value;
+  if (!projectName || !email || password.length < 6) return;
+  const submitButton = $("saveCreateProjectButton");
+  submitButton.disabled = true;
+  let newUser = null;
+  let projectCreated = false;
+  try {
+    if (secondaryAuth.currentUser) await signOut(secondaryAuth);
+    await setAuthPersistence(secondaryAuth, temporaryAuthPersistence);
+    const credential = await createUser(secondaryAuth, email, password);
+    newUser = credential.user;
+    const projectId = cloudPush(projectsRef).key;
+    if (!projectId) throw new Error("Could not allocate a project id");
+    const updates = {
+      [`projects/${projectId}/metadata`]: {
+        name: projectName,
+        createdAt: Date.now()
+      },
+      [`projects/${projectId}/feedingSchedule`]: makeSchedules(),
+      [`projectMembers/${newUser.uid}/${projectId}`]: true
+    };
+    await cloudUpdate(databaseRootRef, updates);
+    projectCreated = true;
+    projectRecords = [...projectRecords, { id: projectId, name: projectName }];
+    renderProjectOptions();
+    createProjectDialog.close();
+    $("createProjectForm").reset();
+    selectProject(projectId);
+    showToast(`Project created: ${projectName}`);
+  } catch (error) {
+    console.error("Could not create the project and sub-admin:", error);
+    if (newUser && !projectCreated) {
+      try {
+        await deleteUser(newUser);
+      } catch (cleanupError) {
+        console.error("Could not remove the sub-admin account after project creation failed:", cleanupError);
+      }
+    }
+    showToast("Could not create the project. Check the email, password, and Firebase permissions.");
+  } finally {
+    if (secondaryAuth?.currentUser) {
+      try {
+        await signOut(secondaryAuth);
+      } catch (error) {
+        console.error("Could not clear the temporary sub-admin session:", error);
+      }
+    }
+    submitButton.disabled = false;
   }
 });
 $("loginForm").addEventListener("submit", async event => {
@@ -1137,47 +1343,90 @@ async function connectFirebase() {
     return;
   }
   try {
-    const [appSdk, databaseSdk, authSdk] = await Promise.all([
+    const [appSdk, dbSdk, authSdk] = await Promise.all([
       import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"),
       import("https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js"),
       import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js")
     ]);
-    const app = appSdk.initializeApp({
+    databaseSdk = dbSdk;
+    const config = {
       apiKey: firebaseConfig.apiKey,
       authDomain: firebaseConfig.authDomain,
       databaseURL: firebaseConfig.databaseURL,
       projectId: firebaseConfig.projectId,
       appId: firebaseConfig.appId
-    });
-    const database = databaseSdk.getDatabase(app);
+    };
+    const app = appSdk.initializeApp(config);
+    const creatorApp = appSdk.initializeApp(config, "subadmin-creator");
+    const database = dbSdk.getDatabase(app);
+    databaseInstance = database;
     auth = authSdk.getAuth(app);
+    secondaryAuth = authSdk.getAuth(creatorApp);
     signIn = authSdk.signInWithEmailAndPassword;
     signOut = authSdk.signOut;
+    createUser = authSdk.createUserWithEmailAndPassword;
+    deleteUser = authSdk.deleteUser;
     setAuthPersistence = authSdk.setPersistence;
     localAuthPersistence = authSdk.browserLocalPersistence;
     sessionAuthPersistence = authSdk.browserSessionPersistence;
+    temporaryAuthPersistence = authSdk.inMemoryPersistence;
     databaseRootRef = databaseSdk.ref(database);
-    scheduleRef = databaseSdk.ref(database, "feedingSchedule");
-    translationCacheRef = databaseSdk.ref(database, "nameTranslations");
-    scheduleEventsRef = databaseSdk.ref(database, "scheduleEvents");
+    projectsRef = databaseSdk.ref(database, "projects");
     cloudUpdate = databaseSdk.update;
     cloudPush = databaseSdk.push;
-    let resolveTranslationCache;
-    translationCacheReady = new Promise(resolve => {
-      resolveTranslationCache = resolve;
-    });
     databaseReady = true;
     setSyncMessage("syncLoading");
     updatePermissions();
-    databaseSdk.onValue(translationCacheRef, snapshot => {
-      loadNameTranslationCache(snapshot.val());
-      resolveTranslationCache();
-      render();
+    databaseSdk.onValue(projectsRef, snapshot => {
+      const loaded = [];
+      snapshot.forEach(child => {
+        const metadata = child.child("metadata").val();
+        if (metadata && typeof metadata.name === "string" && metadata.name.trim()) {
+          loaded.push({ id: child.key, name: metadata.name.trim() });
+        }
+      });
+      projectRecords = loaded;
+      projectsLoaded = true;
+      renderProjectOptions();
     }, error => {
-      console.error("Could not read the saved name translations:", error);
-      resolveTranslationCache();
+      console.error("Could not load the public project list:", error);
     });
-    databaseSdk.onValue(databaseSdk.query(scheduleEventsRef, databaseSdk.limitToLast(50)), snapshot => {
+    authSdk.onAuthStateChanged(auth, user => {
+      currentUser = user;
+      isRootAdmin = Boolean(user && user.email?.toLowerCase() === firebaseConfig.adminEmail.toLowerCase());
+      isAdmin = isRootAdmin;
+      updatePermissions();
+      bindProjectData();
+    });
+    bindProjectData();
+  } catch (error) {
+    console.error("Could not initialize Firebase:", error);
+    setSyncMessage(hasCachedSchedule ? "syncOffline" : "syncOfflineEmpty", !hasCachedSchedule);
+    updatePermissions();
+  }
+}
+
+function bindProjectData() {
+  if (!databaseReady || !databaseSdk || !databaseRootRef) return;
+  projectListeners.forEach(unsubscribe => unsubscribe());
+  projectListeners = [];
+  scheduleRef = databaseSdk.ref(databaseInstance, projectPath("feedingSchedule"));
+  translationCacheRef = databaseSdk.ref(databaseInstance, projectPath("nameTranslations"));
+  scheduleEventsRef = databaseSdk.ref(databaseInstance, projectPath("scheduleEvents"));
+  let resolveTranslationCache;
+  translationCacheReady = new Promise(resolve => {
+    resolveTranslationCache = resolve;
+  });
+  projectListeners.push(databaseSdk.onValue(translationCacheRef, snapshot => {
+    loadNameTranslationCache(snapshot.val());
+    resolveTranslationCache();
+    render();
+  }, error => {
+    console.error("Could not read the saved name translations:", error);
+    resolveTranslationCache();
+  }));
+  projectListeners.push(databaseSdk.onValue(
+    databaseSdk.query(scheduleEventsRef, databaseSdk.limitToLast(50)), snapshot => {
       const nextEvents = [];
       snapshot.forEach(child => {
         const value = child.val();
@@ -1195,7 +1444,7 @@ async function connectFirebase() {
         if (!lastNotificationsReadAt) {
           lastNotificationsReadAt = lastNotificationTimestamp;
           try {
-            localStorage.setItem("animal-feeding-notifications-read-at", String(lastNotificationsReadAt));
+            localStorage.setItem(notificationReadKey(selectedProjectId), String(lastNotificationsReadAt));
           } catch (error) {
             console.error("Could not save the notification read state:", error);
           }
@@ -1215,40 +1464,45 @@ async function connectFirebase() {
       renderNotifications();
     }, error => {
       console.error("Could not read schedule change notifications:", error);
-    });
-    authSdk.onAuthStateChanged(auth, user => {
-      isAdmin = Boolean(user && user.email?.toLowerCase() === firebaseConfig.adminEmail.toLowerCase());
-      if (user && !isAdmin) showToast(t("unauthorized"));
-      updatePermissions();
-      void copyMissingWeekdayRoutines();
-    });
-    databaseSdk.onValue(scheduleRef, snapshot => {
-      const remoteSchedule = snapshot.val();
-      hasSharedSchedule = false;
-      if (remoteSchedule !== null) {
-        if (!isValidSchedules(remoteSchedule)) {
-          console.error("The shared feeding plan has an invalid format.");
-          setSyncMessage("syncError", true);
-          return;
-        }
-        schedules = normalizeSchedules(remoteSchedule);
-        hasSharedSchedule = true;
-      } else {
-        schedules = makeSchedules();
-      }
-      schedule = schedules[selectedMeal];
-      lastSyncedSchedule = clone(schedules);
-      hasCachedSchedule = cacheSchedules(schedules) || hasCachedSchedule;
-      render();
-      setSyncMessage("syncReady");
-      void copyMissingWeekdayRoutines();
-    }, error => {
-      console.error("Could not read the shared feeding plan:", error);
-      setSyncMessage(hasCachedSchedule ? "syncOffline" : "syncOfflineEmpty", !hasCachedSchedule);
-    });
-  } catch (error) {
-    console.error("Could not initialize Firebase:", error);
+    })
+  );
+  projectListeners.push(databaseSdk.onValue(scheduleRef, snapshot => {
+    const remoteSchedule = snapshot.val();
+    hasSharedSchedule = remoteSchedule !== null;
+    if (remoteSchedule !== null && !isValidSchedules(remoteSchedule)) {
+      console.error("The shared feeding plan has an invalid format.");
+      setSyncMessage("syncError", true);
+      return;
+    }
+    schedules = remoteSchedule === null ? makeSchedules() : normalizeSchedules(remoteSchedule);
+    schedule = schedules[selectedMeal];
+    lastSyncedSchedule = clone(schedules);
+    hasCachedSchedule = cacheSchedules(schedules) || hasCachedSchedule;
+    render();
+    setSyncMessage("syncReady");
+    void copyMissingWeekdayRoutines();
+  }, error => {
+    console.error("Could not read the shared feeding plan:", error);
     setSyncMessage(hasCachedSchedule ? "syncOffline" : "syncOfflineEmpty", !hasCachedSchedule);
+  }));
+  if (isRootAdmin) {
+    isAdmin = true;
+    updatePermissions();
+  } else if (currentUser) {
+    isAdmin = false;
+    updatePermissions();
+    const membershipRef = databaseSdk.ref(databaseInstance, `projectMembers/${currentUser.uid}/${selectedProjectId}`);
+    projectListeners.push(databaseSdk.onValue(membershipRef, snapshot => {
+      isAdmin = snapshot.val() === true;
+      updatePermissions();
+      if (isAdmin) void copyMissingWeekdayRoutines();
+    }, error => {
+      isAdmin = false;
+      console.error("Could not verify sub-admin project access:", error);
+      updatePermissions();
+    }));
+  } else {
+    isAdmin = false;
     updatePermissions();
   }
 }
