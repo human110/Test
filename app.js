@@ -13,6 +13,7 @@ const languages = {
     syncOffline: "The shared database is unavailable. Showing this device's saved plan.", syncOfflineEmpty: "The shared database is unavailable and no plan is saved here. Connect online to load it.",
     syncDemo: "Firebase is not configured. Add your project settings to enable shared data and admin access.",
     syncError: "Could not connect to the shared database. Check the Firebase setup and try again.",
+    syncPermissionError: "Firebase denied database access. Publish the current database rules and verify this project's sub-admin login.",
     vetNote: "Consult the responsible veterinarian before changing animal portions.",
     animalNameLabel: "Animal name", animalPlaceholder: "e.g. Lemur", dailyLimitLabel: "Daily food limit (grams)",
     limitPlaceholder: "e.g. 700", limitHint: "The total daily limit set for this animal.", addItem: "Add item",
@@ -56,6 +57,7 @@ const languages = {
     syncOffline: "শেয়ার করা ডেটাবেসে সংযোগ নেই। এই ডিভাইসে সেভ থাকা তালিকা দেখানো হচ্ছে।", syncOfflineEmpty: "শেয়ার করা ডেটাবেসে সংযোগ নেই এবং এই ডিভাইসে তালিকা সেভ করা নেই। লোড করতে ইন্টারনেটে যুক্ত হন।",
     syncDemo: "Firebase সেটআপ করা নেই। শেয়ার করা ডেটা ও অ্যাডমিন অ্যাক্সেস চালু করতে প্রজেক্ট সেটিংস যোগ করুন।",
     syncError: "শেয়ার করা ডেটাবেসে সংযোগ করা যায়নি। Firebase সেটআপ পরীক্ষা করে আবার চেষ্টা করুন।",
+    syncPermissionError: "Firebase ডেটাবেস অ্যাক্সেস অনুমোদন করেনি। বর্তমান database rules publish করে এই প্রজেক্টের সাব-অ্যাডমিন লগইন যাচাই করুন।",
     vetNote: "প্রাণীর খাবারের পরিমাণ পরিবর্তনের আগে দায়িত্বপ্রাপ্ত ভেটেরিনারিয়ানের পরামর্শ নিন।",
     animalNameLabel: "প্রাণীর নাম", animalPlaceholder: "যেমন: Lemur", dailyLimitLabel: "দৈনিক খাবারের সীমা (গ্রাম)",
     limitPlaceholder: "যেমন: 700", limitHint: "এটি প্রাণীটির জন্য নির্ধারিত দৈনিক মোট সীমা।", addItem: "আইটেম যোগ করুন",
@@ -110,6 +112,7 @@ const languages = {
     syncOffline: "قاعدة البيانات المشتركة غير متاحة. يتم عرض الخطة المحفوظة على هذا الجهاز.", syncOfflineEmpty: "قاعدة البيانات المشتركة غير متاحة ولا توجد خطة محفوظة على هذا الجهاز. اتصل بالإنترنت لتحميلها.",
     syncDemo: "لم يتم إعداد Firebase. أضف إعدادات المشروع لتفعيل البيانات المشتركة ووصول المسؤول.",
     syncError: "تعذر الاتصال بقاعدة البيانات المشتركة. تحقق من إعداد Firebase وحاول مرة أخرى.",
+    syncPermissionError: "رفض Firebase الوصول إلى قاعدة البيانات. انشر القواعد الحالية وتحقق من حساب المسؤول الفرعي لهذا المشروع.",
     vetNote: "استشر الطبيب البيطري المسؤول قبل تغيير حصص الطعام للحيوانات.",
     animalNameLabel: "اسم الحيوان", animalPlaceholder: "مثال: ليمور", dailyLimitLabel: "الحد اليومي للطعام (غرام)",
     limitPlaceholder: "مثال: 700", limitHint: "إجمالي الحد اليومي المحدد لهذا الحيوان.", addItem: "إضافة صنف",
@@ -160,6 +163,7 @@ const languages = {
     syncOffline: "साझा डेटाबेस उपलब्ध नहीं है। इस डिवाइस पर सहेजी गई योजना दिखाई जा रही है।", syncOfflineEmpty: "साझा डेटाबेस उपलब्ध नहीं है और इस डिवाइस पर कोई योजना सहेजी नहीं गई। इसे लोड करने के लिए इंटरनेट से जुड़ें।",
     syncDemo: "Firebase कॉन्फ़िगर नहीं है। साझा डेटा और एडमिन पहुँच के लिए प्रोजेक्ट सेटिंग जोड़ें।",
     syncError: "साझा डेटाबेस से कनेक्ट नहीं हो सका। Firebase सेटअप जाँचें और फिर प्रयास करें।",
+    syncPermissionError: "Firebase ने डेटाबेस एक्सेस अस्वीकार किया। मौजूदा नियम प्रकाशित करें और इस प्रोजेक्ट का सब-एडमिन लॉगिन जाँचें।",
     vetNote: "पशुओं की मात्रा बदलने से पहले जिम्मेदार पशु चिकित्सक से सलाह लें।",
     animalNameLabel: "पशु का नाम", animalPlaceholder: "उदा. लेमूर", dailyLimitLabel: "दैनिक भोजन सीमा (ग्राम)",
     limitPlaceholder: "उदा. 700", limitHint: "इस पशु के लिए निर्धारित कुल दैनिक सीमा।", addItem: "सामग्री जोड़ें",
@@ -257,6 +261,32 @@ const projectLabels = {
     cancel: "रद्द करें", create: "प्रोजेक्ट बनाएँ"
   }
 };
+const projectDeleteLabels = {
+  en: {
+    button: "Delete project",
+    deleted: "Project deleted.",
+    confirm: "Permanently delete {project} and its sub-admin login? This cannot be undone.",
+    error: "Could not delete this project. Check the Firebase Admin setup and try again."
+  },
+  bn: {
+    button: "প্রজেক্ট মুছুন",
+    deleted: "প্রজেক্ট মুছে ফেলা হয়েছে।",
+    confirm: "{project} এবং এর সাব-অ্যাডমিন লগইন স্থায়ীভাবে মুছে ফেলবেন? এটি আর ফেরানো যাবে না।",
+    error: "প্রজেক্ট মুছতে পারেনি। Firebase Admin সেটআপ পরীক্ষা করে আবার চেষ্টা করুন।"
+  },
+  ar: {
+    button: "حذف المشروع",
+    deleted: "تم حذف المشروع.",
+    confirm: "هل تريد حذف {project} وحساب المسؤول الفرعي نهائيًا؟ لا يمكن التراجع عن ذلك.",
+    error: "تعذر حذف المشروع. تحقق من إعداد Firebase Admin وحاول مرة أخرى."
+  },
+  hi: {
+    button: "प्रोजेक्ट हटाएँ",
+    deleted: "प्रोजेक्ट हटाया गया।",
+    confirm: "{project} और उसका सब-एडमिन लॉगिन स्थायी रूप से हटाएँ? इसे वापस नहीं किया जा सकता।",
+    error: "प्रोजेक्ट नहीं हट सका। Firebase Admin सेटअप जाँचकर फिर कोशिश करें।"
+  }
+};
 const translatedNames = new Map();
 const nameTranslationCache = new Map();
 const translationAttempts = new Set();
@@ -346,6 +376,7 @@ let editingAnimalId = null;
 let toastTimeout;
 let isAdmin = false;
 let isRootAdmin = false;
+let isDeletingProject = false;
 let currentUser = null;
 let isSaving = false;
 let hasSharedSchedule = false;
@@ -397,6 +428,7 @@ const notificationPanel = $("notificationPanel");
 const notificationList = $("notificationList");
 const themeToggle = $("themeToggle");
 const projectSelect = $("projectSelect");
+const deleteProjectButton = $("deleteProjectButton");
 const createProjectDialog = $("createProjectDialog");
 const installAppButton = $("installAppButton");
 const installInstructionsDialog = $("installInstructionsDialog");
@@ -572,8 +604,11 @@ function updatePermissions() {
   $("addAnimalButton").hidden = !isAdmin;
   $("addAnimalMobile").hidden = !isAdmin;
   $("authButton").textContent = currentUser ? t("signOut") : t("adminLogin");
-  $("authButton").disabled = !databaseReady;
+  $("authButton").disabled = !databaseReady || isDeletingProject;
+  projectSelect.disabled = isDeletingProject;
   $("createProjectButton").hidden = !isRootAdmin || selectedProjectId !== DEFAULT_PROJECT_ID;
+  deleteProjectButton.hidden = !isAdmin || isRootAdmin || selectedProjectId === DEFAULT_PROJECT_ID;
+  deleteProjectButton.disabled = isDeletingProject;
   render();
 }
 
@@ -606,7 +641,9 @@ function renderProjectOptions() {
 }
 
 function selectProject(projectId) {
-  if (projectId === selectedProjectId || !projectRecords.some(project => project.id === projectId)) return;
+  const isMainProject = projectId === DEFAULT_PROJECT_ID;
+  const isKnownProject = projectRecords.some(project => project.id === projectId);
+  if (projectId === selectedProjectId || (!isMainProject && !isKnownProject)) return;
   selectedProjectId = projectId;
   isAdmin = false;
   updatePermissions();
@@ -638,7 +675,7 @@ function selectProject(projectId) {
 }
 
 projectSelect.addEventListener("change", event => {
-  if (isSaving || isCopyingWeekdayRoutines) {
+  if (isSaving || isCopyingWeekdayRoutines || isDeletingProject) {
     projectSelect.value = selectedProjectId;
     return;
   }
@@ -647,13 +684,54 @@ projectSelect.addEventListener("change", event => {
 $("createProjectButton").addEventListener("click", () => {
   if (isRootAdmin) createProjectDialog.showModal();
 });
+deleteProjectButton.addEventListener("click", async () => {
+  if (!isAdmin || isRootAdmin || selectedProjectId === DEFAULT_PROJECT_ID || isDeletingProject || !currentUser) return;
+  const projectId = selectedProjectId;
+  const projectName = projectRecords.find(project => project.id === projectId)?.name || projectId;
+  const projectDeleteCopy = projectDeleteLabels[language] || projectDeleteLabels.en;
+  if (!window.confirm(projectDeleteCopy.confirm.replace("{project}", projectName))) return;
+
+  isDeletingProject = true;
+  updatePermissions();
+  try {
+    const idToken = await currentUser.getIdToken();
+    const response = await fetch("/api/delete-project", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${idToken}`
+      },
+      body: JSON.stringify({ projectId })
+    });
+    const result = await response.json();
+    if (!response.ok || result.deleted !== true) {
+      throw new Error(result.error || `Project deletion returned ${response.status}`);
+    }
+    projectRecords = projectRecords.filter(project => project.id !== projectId);
+    try {
+      await signOut(auth);
+    } catch (error) {
+      console.error("Could not sign out the deleted sub-admin account:", error);
+    }
+    selectProject(DEFAULT_PROJECT_ID);
+    showToast(projectDeleteCopy.deleted);
+  } catch (error) {
+    console.error("Could not delete the selected project:", error);
+    showToast(projectDeleteCopy.error);
+  } finally {
+    isDeletingProject = false;
+    updatePermissions();
+  }
+});
 
 function setLanguage(nextLanguage) {
   if (!languages[nextLanguage]) return;
   language = nextLanguage;
   const projectCopy = projectLabels[language];
+  const projectDeleteCopy = projectDeleteLabels[language] || projectDeleteLabels.en;
   projectSelect.setAttribute("aria-label", projectCopy.selectProject);
   $("createProjectButton").textContent = `+ ${projectCopy.subAdmin}`;
+  deleteProjectButton.textContent = projectDeleteCopy.button;
   $("createProjectTitle").textContent = projectCopy.createHeading;
   $("createProjectDescription").textContent = projectCopy.projectHint;
   $("newProjectNameLabel").textContent = projectCopy.projectName;
@@ -1368,9 +1446,9 @@ async function connectFirebase() {
   }
   try {
     const [appSdk, dbSdk, authSdk] = await Promise.all([
-      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"),
-      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js"),
-      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js")
+      import("firebase/app"),
+      import("firebase/database"),
+      import("firebase/auth")
     ]);
     databaseSdk = dbSdk;
     const config = {
@@ -1507,7 +1585,12 @@ function bindProjectData() {
     void copyMissingWeekdayRoutines();
   }, error => {
     console.error("Could not read the shared feeding plan:", error);
-    setSyncMessage(hasCachedSchedule ? "syncOffline" : "syncOfflineEmpty", !hasCachedSchedule);
+    if (error.code === "PERMISSION_DENIED") {
+      setSyncMessage("syncPermissionError", true);
+    } else {
+      setSyncMessage(hasCachedSchedule ? "syncOffline" : "syncOfflineEmpty", !hasCachedSchedule);
+    }
+    $("syncMessage").textContent += ` (${String(error.code || "UNKNOWN").slice(0, 60)})`;
   }));
   if (selectedProjectId === DEFAULT_PROJECT_ID) {
     isAdmin = isRootAdmin;
