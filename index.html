@@ -497,6 +497,9 @@
     .button.primary:hover { background: linear-gradient(135deg, #11785f, #229b79); box-shadow: 0 10px 22px rgb(22 133 107 / 24%); }
     .button.small { min-height: 34px; padding: 7px 11px; }
     .button.subtle { color: var(--muted); }
+    .button.delete-project { color: #a73535; border-color: #edcaca; }
+    .button.delete-project:hover { border-color: #d98b8b; background: #fff6f6; }
+    .button.delete-project[hidden] { display: none; }
     .install-icon { width: 16px; height: 16px; }
     .add-animal-mobile { display: none; width: 100%; margin-top: 14px; }
     .note {
@@ -741,6 +744,7 @@
       .topbar-actions > .button { max-width: 76px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       #installAppButton { max-width: none; gap: 4px; padding-inline: 6px; font-size: 10px; }
       .intro { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 20px; padding: 16px; }
+      .intro-tools { flex-wrap: wrap; }
       .intro-art { width: min(100%, 260px); justify-self: center; border-radius: 17px; }
       .eyebrow { font-size: 9px; }
       h1 { font-size: 36px; letter-spacing: -1.5px; }
@@ -861,6 +865,7 @@
             <select class="project-select" id="projectSelect" aria-label="Select project">
               <option value="main">Main project</option>
             </select>
+            <button class="button small delete-project" id="deleteProjectButton" type="button" hidden></button>
             <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
               <svg data-theme-icon="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"></path></svg>
               <svg data-theme-icon="light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
@@ -1000,6 +1005,6 @@
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="app.js?v=9"></script>
+  <script type="module" src="app.js?v=10"></script>
 </body>
 </html>
