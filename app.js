@@ -1444,9 +1444,9 @@ async function connectFirebase() {
   }
   try {
     const [appSdk, dbSdk, authSdk] = await Promise.all([
-      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"),
-      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js"),
-      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js")
+      import("firebase/app"),
+      import("firebase/database"),
+      import("firebase/auth")
     ]);
     databaseSdk = dbSdk;
     const config = {
