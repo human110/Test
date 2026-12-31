@@ -32,6 +32,7 @@ const languages = {
     weekdayRoutinesMissingSource: "Some listed animals were not found in Thursday-Sunday, so they were not copied.",
     unauthorized: "This account does not have admin access.", firebaseError: "Firebase could not be initialized. Check the app configuration.",
     translationError: "Some names could not be translated. The free translation service may be unavailable or rate-limited.",
+    savedTranslationWarning: "Saved, but some names could not be translated.",
     dayNames: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     dayShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
     animalNames: {
@@ -75,6 +76,7 @@ const languages = {
     loginError: "অ্যাডমিন লগইন হয়নি। ইমেইল ও পাসওয়ার্ড পরীক্ষা করুন।", unauthorized: "এই অ্যাকাউন্টের অ্যাডমিন অ্যাক্সেস নেই।",
     firebaseError: "Firebase চালু করা যায়নি। অ্যাপের কনফিগারেশন পরীক্ষা করুন।",
     translationError: "কিছু নাম অনুবাদ করা যায়নি। বিনামূল্যের অনুবাদ সেবা বন্ধ থাকতে পারে বা সীমা পূর্ণ হতে পারে।",
+    savedTranslationWarning: "সংরক্ষণ হয়েছে, তবে কিছু নাম অনুবাদ করা যায়নি।",
     dayNames: ["সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার", "রবিবার"],
     dayShort: ["সোম", "মঙ্গল", "বুধ", "বৃহস্পতি", "শুক্র", "শনি", "রবি"],
     animalNames: {
@@ -127,6 +129,7 @@ const languages = {
     weekdayRoutinesMissingSource: "تعذر العثور على روتين بعض الحيوانات من الخميس إلى الأحد، لذلك لم تُنسخ.",
     unauthorized: "هذا الحساب غير مخوّل كمسؤول.", firebaseError: "تعذّر تشغيل Firebase. تحقق من إعدادات التطبيق.",
     translationError: "تعذّرت ترجمة بعض الأسماء. قد تكون خدمة الترجمة المجانية غير متاحة أو تجاوزت حد الاستخدام.",
+    savedTranslationWarning: "تم الحفظ، لكن تعذّرت ترجمة بعض الأسماء.",
     dayNames: ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"],
     dayShort: ["اثن", "ثلا", "أرب", "خمي", "جمع", "سبت", "أحد"],
     animalNames: {
@@ -176,6 +179,7 @@ const languages = {
     weekdayRoutinesMissingSource: "कुछ पशुओं की गुरुवार-रविवार की दिनचर्या नहीं मिली, इसलिए वे कॉपी नहीं हुए।",
     unauthorized: "इस खाते को एडमिन की अनुमति नहीं है।", firebaseError: "Firebase शुरू नहीं हो सका। ऐप कॉन्फ़िगरेशन जाँचें।",
     translationError: "कुछ नामों का अनुवाद नहीं हो सका। मुफ़्त अनुवाद सेवा अनुपलब्ध हो सकती है या उसकी सीमा पूरी हो सकती है।",
+    savedTranslationWarning: "सहेजा गया, लेकिन कुछ नामों का अनुवाद नहीं हो सका।",
     dayNames: ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"],
     dayShort: ["सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि", "रवि"],
     animalNames: {
@@ -569,7 +573,7 @@ function updatePermissions() {
   $("addAnimalMobile").hidden = !isAdmin;
   $("authButton").textContent = currentUser ? t("signOut") : t("adminLogin");
   $("authButton").disabled = !databaseReady;
-  $("createProjectButton").hidden = !isRootAdmin;
+  $("createProjectButton").hidden = !isRootAdmin || selectedProjectId !== DEFAULT_PROJECT_ID;
   render();
 }
 
@@ -604,6 +608,8 @@ function renderProjectOptions() {
 function selectProject(projectId) {
   if (projectId === selectedProjectId || !projectRecords.some(project => project.id === projectId)) return;
   selectedProjectId = projectId;
+  isAdmin = false;
+  updatePermissions();
   try {
     localStorage.setItem("animal-feeding-project-id", projectId);
   } catch (error) {
@@ -853,32 +859,37 @@ async function translateNamesForStorage(entries) {
     }
   });
 
+  let translationFailed = false;
   if (pending.length) {
     const names = [...new Set(pending.map(entry => entry.name))];
     const translationsByName = new Map(names.map(name => [name, {}]));
-    for (let offset = 0; offset < names.length; offset += 5) {
-      const texts = names.slice(offset, offset + 5);
-      const response = await fetch("/api/translate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ targets: [...missingTargets], texts })
-      });
-      if (!response.ok) throw new Error(`Translation API returned ${response.status}`);
-      const result = await response.json();
-      for (const target of missingTargets) {
-        const translations = result.translationsByTarget?.[target];
-        if (!Array.isArray(translations) || translations.length !== texts.length ||
-            translations.some(text => typeof text !== "string" || !text.trim())) {
-          throw new Error(`Translation API returned invalid ${target} translations`);
-        }
-        texts.forEach((name, index) => {
-          translationsByName.get(name)[target] = translations[index];
+    try {
+      for (let offset = 0; offset < names.length; offset += 5) {
+        const texts = names.slice(offset, offset + 5);
+        const response = await fetch("/api/translate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ targets: [...missingTargets], texts })
         });
+        if (!response.ok) throw new Error(`Translation API returned ${response.status}`);
+        const result = await response.json();
+        for (const target of missingTargets) {
+          const translations = result.translationsByTarget?.[target];
+          if (!Array.isArray(translations) || translations.length !== texts.length ||
+              translations.some(text => typeof text !== "string" || !text.trim())) {
+            throw new Error(`Translation API returned invalid ${target} translations`);
+          }
+          texts.forEach((name, index) => {
+            translationsByName.get(name)[target] = translations[index];
+          });
+        }
       }
-    }
-
-    for (const entry of pending) {
-      results[entry.index].translations[entry.target] = translationsByName.get(entry.name)[entry.target];
+      for (const entry of pending) {
+        results[entry.index].translations[entry.target] = translationsByName.get(entry.name)[entry.target];
+      }
+    } catch (error) {
+      translationFailed = true;
+      console.error("Could not translate all names before saving:", error);
     }
   }
 
@@ -893,10 +904,18 @@ async function translateNamesForStorage(entries) {
       translatedNames.set(translationKey(target, name), translation);
     }
   });
-  if (databaseReady && translationCacheRef && cloudUpdate) {
-    await cloudUpdate(translationCacheRef, cacheUpdates);
+  if (databaseReady && translationCacheRef && cloudUpdate && Object.keys(cacheUpdates).length) {
+    try {
+      await cloudUpdate(translationCacheRef, cacheUpdates);
+    } catch (error) {
+      console.error("Could not save the name translation cache:", error);
+    }
   }
-  return results.map(result => result.translations);
+  return {
+    translations: results.map(result => result.translations),
+    incomplete: translationFailed || pending.some(({ index, target }) =>
+      !results[index].translations[target])
+  };
 }
 
 function addFoodRow(item = {}) {
@@ -1213,13 +1232,13 @@ animalForm.addEventListener("submit", async event => {
   projectSelect.disabled = true;
   $("saveButton").disabled = true;
   try {
-    const translations = await translateNamesForStorage([
+    const translationResult = await translateNamesForStorage([
       { name, group: "animalNames", translations: editorNameTranslations(animalNameInput) },
       ...items.map(item => ({ name: item.name, group: "foodNames", translations: item.translations }))
     ]);
-    const animalTranslations = translations[0];
+    const animalTranslations = translationResult.translations[0];
     items.forEach((item, index) => {
-      item.translations = translations[index + 1];
+      item.translations = translationResult.translations[index + 1];
     });
     const wasEditing = Boolean(editingAnimalId);
     const dayAnimals = schedule[selectedDay].animals;
@@ -1230,12 +1249,14 @@ animalForm.addEventListener("submit", async event => {
       dayAnimals.push({ id: newId(), name, translations: animalTranslations, limit, items });
     }
     dialog.close();
-    await saveSchedule(wasEditing ? t("saved") : t("added"), {
+    await saveSchedule(translationResult.incomplete
+      ? t("savedTranslationWarning")
+      : wasEditing ? t("saved") : t("added"), {
       type: wasEditing ? "updated" : "added", name, day: selectedDay, meal: selectedMeal
     });
   } catch (error) {
-    console.error("Could not translate names before saving:", error);
-    showToast(t("translationError"));
+    console.error("Could not save the feeding routine:", error);
+    showToast(t("saveError"));
   } finally {
     isSaving = false;
     projectSelect.disabled = false;
@@ -1254,7 +1275,7 @@ $("authButton").addEventListener("click", async () => {
     return;
   }
   if (databaseReady) {
-    $("adminEmail").value = firebaseConfig.adminEmail;
+    $("adminEmail").value = selectedProjectId === DEFAULT_PROJECT_ID ? firebaseConfig.adminEmail : "";
     loginDialog.showModal();
   }
 });
@@ -1288,7 +1309,10 @@ $("createProjectForm").addEventListener("submit", async event => {
     };
     await cloudUpdate(databaseRootRef, updates);
     projectCreated = true;
-    projectRecords = [...projectRecords, { id: projectId, name: projectName }];
+    projectRecords = [
+      ...projectRecords.filter(project => project.id !== projectId),
+      { id: projectId, name: projectName }
+    ];
     renderProjectOptions();
     createProjectDialog.close();
     $("createProjectForm").reset();
@@ -1327,7 +1351,7 @@ $("loginForm").addEventListener("submit", async event => {
     await offerBrowserPasswordSave();
     loginDialog.close();
     $("loginForm").reset();
-    $("adminEmail").value = firebaseConfig.adminEmail;
+    $("adminEmail").value = selectedProjectId === DEFAULT_PROJECT_ID ? firebaseConfig.adminEmail : "";
     setPasswordVisibility(false);
   } catch (error) {
     console.error("Admin sign-in failed:", error);
@@ -1394,7 +1418,7 @@ async function connectFirebase() {
     authSdk.onAuthStateChanged(auth, user => {
       currentUser = user;
       isRootAdmin = Boolean(user && user.email?.toLowerCase() === firebaseConfig.adminEmail.toLowerCase());
-      isAdmin = isRootAdmin;
+      isAdmin = false;
       updatePermissions();
       bindProjectData();
     });
@@ -1485,8 +1509,8 @@ function bindProjectData() {
     console.error("Could not read the shared feeding plan:", error);
     setSyncMessage(hasCachedSchedule ? "syncOffline" : "syncOfflineEmpty", !hasCachedSchedule);
   }));
-  if (isRootAdmin) {
-    isAdmin = true;
+  if (selectedProjectId === DEFAULT_PROJECT_ID) {
+    isAdmin = isRootAdmin;
     updatePermissions();
   } else if (currentUser) {
     isAdmin = false;

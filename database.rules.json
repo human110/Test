@@ -1,20 +1,22 @@
 {
   "rules": {
     ".read": false,
-    ".write": "auth != null && auth.token.email == 'jamesmr283@gmail.com'",
     "feedingSchedule": {
-      ".read": true
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'jamesmr283@gmail.com'"
     },
     "nameTranslations": {
-      ".read": true
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'jamesmr283@gmail.com'"
     },
     "scheduleEvents": {
-      ".read": true
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'jamesmr283@gmail.com'"
     },
     "projects": {
       ".read": true,
       "$projectId": {
-        ".write": "auth != null && (auth.token.email == 'jamesmr283@gmail.com' || root.child('projectMembers').child(auth.uid).child($projectId).val() == true)"
+        ".write": "auth != null && ((!data.exists() && auth.token.email == 'jamesmr283@gmail.com') || root.child('projectMembers').child(auth.uid).child($projectId).val() == true)"
       }
     },
     "projectMembers": {
