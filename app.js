@@ -1588,6 +1588,7 @@ function bindProjectData() {
     } else {
       setSyncMessage(hasCachedSchedule ? "syncOffline" : "syncOfflineEmpty", !hasCachedSchedule);
     }
+    $("syncMessage").textContent += ` (${String(error.code || "UNKNOWN").slice(0, 60)})`;
   }));
   if (selectedProjectId === DEFAULT_PROJECT_ID) {
     isAdmin = isRootAdmin;
